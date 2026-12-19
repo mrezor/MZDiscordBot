@@ -14,7 +14,7 @@ const LangManager = require('./src/structures/lang/langManager');
 bot.config = require('./config');
 
 bot.lang = new LangManager({
-    defaultLang: 'fr',
+    defaultLang: 'en',
     dbPath: path.join(__dirname, 'data', 'languages.json'),
 });
 
