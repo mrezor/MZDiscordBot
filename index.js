@@ -1,11 +1,11 @@
-const { Client, GatewayIntentBits, Partials } = require('discord.js');
+const {
+    Client,
+    GatewayIntentBits
+} = require('discord.js');
 const bot = new Client({
     intents: Object.keys(GatewayIntentBits).map((a) => {
         return GatewayIntentBits[a]
     }),
-    partials: Object.keys(Partials).map((a) => {
-        return Partials[a]
-    })
 });
 const path = require('path');
 const LangManager = require('./src/structures/lang/langManager');
