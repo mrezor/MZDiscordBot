@@ -1,21 +1,17 @@
 module.exports = (bot) => {
     bot.on("error", (err) => {
-        console.log(err);
+        console.error("❌ Discord client error :", err);
     });
 
     process.on("unhandledRejection", (reason, promise) => {
-        console.log(reason, "\n", promise);
+        console.error("⚠️ Unhandled rejected promise :", reason);
     });
 
     process.on("uncaughtException", (err, origin) => {
-        console.log(err, "\n", origin);
-    });
-
-    process.on("uncaughtExceptionMonitor", (err, origin) => {
-        console.log(err, "\n", origin);
+        console.error(`💥 Uncaught exception (${origin}) : `, err);
     });
 
     process.on("warning", (warn) => {
-        console.log(warn);
+        console.warn("⚠️ Warning Node :", warn);
     });
 }
