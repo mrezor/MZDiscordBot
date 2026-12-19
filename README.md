@@ -19,6 +19,9 @@
   <img width="1408" height="382" alt="{A694AED2-4E1A-4473-95A9-066019C232A1}" src="https://github.com/user-attachments/assets/3e278e1d-d22b-4f2e-9b75-36ad86b765cc" />
 
 - Click on `Reset token`.
+
+  <img width="955" height="111" alt="{8183FFA8-565E-4080-AFEA-930164588965}" src="https://github.com/user-attachments/assets/d7e308ad-eeb3-4956-9df8-c02e23c92665" />
+
 - Place the token in `config.js`.
 - Click on `Terminal`.
 - Click on `New Terminal`.
