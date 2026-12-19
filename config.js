@@ -1,6 +1,6 @@
 module.exports = {
     bot: {
-        token: "YOUR TOKEN"
+        token: 'YOUR TOKEN'
     },
 
     embed: {

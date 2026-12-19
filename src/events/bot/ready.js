@@ -36,25 +36,5 @@ module.exports = {
         });
 
         bot.user.setStatus(PresenceUpdateStatus.DoNotDisturb);
-
-        console.log("\x1b[34m⏳  Preloading recent messages...");
-        for (const guild of bot.guilds.cache.values()) {
-            try {
-                const channels = await guild.channels.fetch();
-
-                for (const channel of channels.values()) {
-                    if (channel?.isTextBased?.() && channel.viewable && channel.messages) {
-                        try {
-                            await channel.messages.fetch({ limit: 100 });
-                        } catch (err) {
-                            console.warn(`⚠️ Unable to load #${channel.name} : ${err.message}`);
-                        }
-                    }
-                }
-            } catch (err) {
-                console.warn(`⚠️ Error loading lounges ${guild.name} : ${err.message}`);
-            }
-        }
-        console.log("\x1b[32m✅  Preloading complete !");
     }
 }
