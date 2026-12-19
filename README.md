@@ -5,3 +5,9 @@
 
 # Installation :
 - Type `npm install` in terminal.
+
+
+# Launch the bot :
+- Click on `Terminal`.
+- Click on `New Terminal`.
+- Type `node .` in the `Terminal`.
