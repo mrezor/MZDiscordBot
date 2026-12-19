@@ -7,7 +7,7 @@ module.exports = async (bot) => {
     const commandFiles = fs.readdirSync('./src/commands/').filter(f => f.endsWith('.js'));
     for (const file of commandFiles) {
         const command = require(`../../commands/${file}`);
-        console.log('\x1b[31m' + `La commande ` + '\x1b[35m' + `${file.split('.')[0]}` + '\x1b[31m' + ' est chargé avec succès !');
+        console.log('\x1b[31m' + `La commande ` + '\x1b[35m' + `${file.split('.')[0]}` + '\x1b[31m' + ' est chargée avec succès !');
         const data = new command();
         bot.commands.set(data.name, data);
     };
@@ -18,7 +18,7 @@ module.exports = async (bot) => {
 
         for (const file of commandFiles) {
             const command = require(`../../commands/${folder}/${file}`);
-            console.log('\x1b[31m' + `La commande ` + '\x1b[35m' + `${file.split('.')[0]}` + '\x1b[31m' + ' est chargé depuis ' + '\x1b[35m' + `${folder}`);
+            console.log('\x1b[31m' + `La commande ` + '\x1b[35m' + `${file.split('.')[0]}` + '\x1b[31m' + ' est chargée depuis ' + '\x1b[35m' + `${folder}`);
             const data = new command();
             bot.commands.set(data.name, data);
         };
