@@ -4,4 +4,4 @@
 
 
 # Installation :
-- Type `npm install` in terminal..
+- Type `npm install` in terminal.
