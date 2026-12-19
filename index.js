@@ -12,4 +12,7 @@ const bot = new Client({
 bot.config = require('./config');
 
 
+require('./src/structures/antiCrash/antiCrash')(bot);
+
+
 bot.login(bot.config.bot.token);
