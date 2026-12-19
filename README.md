@@ -4,6 +4,11 @@
 
 
 # Installation :
+- Go to [Discord Developers Portal](https://discord.com/developers/applications).
+- Click on `new application`.
+- Enter the name of your application and accept Discord's terms.
+- Click on `Create`.
+- Go to `Bot` and check the 3 `Privileged Gateway Intents`.
 - Type `npm install` in terminal.
 
 
