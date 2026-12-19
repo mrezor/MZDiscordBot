@@ -6,6 +6,9 @@
 # Installation :
 - Go to [Discord Developers Portal](https://discord.com/developers/applications).
 - Click on `new application`.
+  
+  <img width="1427" height="192" alt="{359A39C1-4807-4F6D-B1F4-E142BEEEC11D}" src="https://github.com/user-attachments/assets/16ff85ad-6c0b-4212-a930-34175e6cc121" />
+
 - Enter the name of your application and accept Discord's terms.
 - Click on `Create`.
 - Go to `Bot` and check the 3 `Privileged Gateway Intents`.
