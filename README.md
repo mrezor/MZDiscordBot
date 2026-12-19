@@ -9,6 +9,7 @@
 - Enter the name of your application and accept Discord's terms.
 - Click on `Create`.
 - Go to `Bot` and check the 3 `Privileged Gateway Intents`.
+  <img width="1408" height="382" alt="{A694AED2-4E1A-4473-95A9-066019C232A1}" src="https://github.com/user-attachments/assets/3e278e1d-d22b-4f2e-9b75-36ad86b765cc" />
 - Type `npm install` in terminal.
 
 
