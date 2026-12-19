@@ -13,6 +13,8 @@ bot.config = require('./config');
 
 
 require('./src/structures/antiCrash/antiCrash')(bot);
+require('./src/structures/handlers/command')(bot);
+require('./src/structures/handlers/event')(bot);
 
 
 bot.login(bot.config.bot.token);
