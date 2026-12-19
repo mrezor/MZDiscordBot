@@ -3,6 +3,12 @@
     "reply": "Langue changée en **Français** 🇫🇷"
   },
 
+  "permission": {
+    "dmDisabled": "❌ • Vous ne pouvez pas exécuter cette commande en MP.",
+    "missing": "❌ • Vous n'avez pas les permissions nécessaires pour exécuter cette commande : {permissions}",
+    "invalid": "❌ • Cette commande est mal configurée (permission inconnue). Contactez le développeur du bot."
+  },
+
   "command": {
     "ping": {
       "title": "Ping",

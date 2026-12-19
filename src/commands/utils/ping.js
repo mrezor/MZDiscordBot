@@ -8,7 +8,7 @@ class command {
         this.name = "ping",
         this.description = "Allows you to see the bot's ping",
         this.category = "⚙️ Utils",
-        this.permission = ["None"],
+        this.permission = [],
         this.dm = true
     }
 

@@ -2,6 +2,12 @@
   "langManager": {
     "reply": "Language changed to **English** 🇬🇧"
   },
+  
+  "permission": {
+    "dmDisabled": "❌ • You can't use this command in DMs.",
+    "missing": "❌ • You don't have the required permissions to run this command: {permissions}",
+    "invalid": "❌ • This command is misconfigured (unknown permission). Please contact the bot developer."
+  },
 
   "command": {
     "ping": {

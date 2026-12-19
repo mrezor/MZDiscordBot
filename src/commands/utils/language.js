@@ -1,7 +1,7 @@
 const {
-    EmbedBuilder,
     ApplicationCommandOptionType,
-    MessageFlags
+    MessageFlags,
+    PermissionFlagsBits
 } = require('discord.js');
 
 class command {
@@ -9,7 +9,7 @@ class command {
         this.name = "language",
         this.description = "Allows you to configure the bot's language on your server.",
         this.category = "⚙️ Utils",
-        this.permission = ["Administrator"],
+        this.permission = [PermissionFlagsBits.Administrator],
         this.dm = false,
         this.options = [
             {
