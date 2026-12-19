@@ -13,15 +13,17 @@ class command {
     }
 
     async execute(bot, interaction) {
+        const t = (key) => bot.lang.t(interaction.guildId, key);
+
         interaction.reply({
             embeds: [
                 new EmbedBuilder()
                     .setColor(bot.config.embed.color)
-                    .setTitle('Ping')
-                    .setDescription("🏓 Pong")
+                    .setTitle(t('command.ping.title'))
+                    .setDescription(t('command.ping.pong'))
                     .addFields(
                         {
-                            name: '🔧 • Latency :',
+                            name: t('command.ping.latency'),
                             value: `${bot.ws.ping}ms.`,
                             inline: false
                         },

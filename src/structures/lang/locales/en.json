@@ -1,0 +1,13 @@
+{
+  "langManager": {
+    "reply": "Language changed to **English** 🇬🇧"
+  },
+
+  "command": {
+    "ping": {
+      "title": "Ping",
+      "pong": "🏓 Pong",
+      "latency": "🔧 • Latency:"
+    }
+  }
+}

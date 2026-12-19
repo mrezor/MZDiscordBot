@@ -7,10 +7,16 @@ const bot = new Client({
         return Partials[a]
     })
 });
+const path = require('path');
+const LangManager = require('./src/structures/lang/langManager');
 
 
 bot.config = require('./config');
 
+bot.lang = new LangManager({
+    defaultLang: 'fr',
+    dbPath: path.join(__dirname, 'data', 'languages.json'),
+});
 
 require('./src/structures/antiCrash/antiCrash')(bot);
 require('./src/structures/handlers/command')(bot);
