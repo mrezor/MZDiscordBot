@@ -1,26 +1,42 @@
 const { Collection } = require('discord.js');
 const fs = require('fs');
+const path = require('path');
+
+const COMMANDS_DIR = path.join(__dirname, '..', '..', 'commands');
 
 module.exports = async (bot) => {
     bot.commands = new Collection();
 
-    const commandFiles = fs.readdirSync('./src/commands/').filter(f => f.endsWith('.js'));
-    for (const file of commandFiles) {
-        const command = require(`../../commands/${file}`);
-        console.log('\x1b[31m' + `La commande ` + '\x1b[35m' + `${file.split('.')[0]}` + '\x1b[31m' + ' est chargée avec succès !');
-        const data = new command();
-        bot.commands.set(data.name, data);
+    const register = (filePath, label) => {
+        const file = path.basename(filePath, '.js');
+        try {
+            const command = require(filePath);
+            const data = new command();
+
+            if (bot.commands.has(data.name)) {
+                console.warn('\x1b[33m' + `⚠️ La commande ${data.name} existe déjà, ${label} est ignorée.`);
+                return;
+            }
+
+            bot.commands.set(data.name, data);
+            console.log('\x1b[31m' + `La commande ` + '\x1b[35m' + file + '\x1b[31m' + ` est chargée ${label}`);
+        } catch (error) {
+            console.error(`❌ Impossible de charger la commande ${file} :`, error);
+        }
     };
 
-    const commandSubFolders = fs.readdirSync('./src/commands/').filter(f => !f.endsWith('.js'));
-    commandSubFolders.forEach(folder => {
-        const commandFiles = fs.readdirSync(`./src/commands/${folder}/`).filter(f => f.endsWith('.js'));
+    const entries = fs.readdirSync(COMMANDS_DIR, { withFileTypes: true });
 
-        for (const file of commandFiles) {
-            const command = require(`../../commands/${folder}/${file}`);
-            console.log('\x1b[31m' + `La commande ` + '\x1b[35m' + `${file.split('.')[0]}` + '\x1b[31m' + ' est chargée depuis ' + '\x1b[35m' + `${folder}`);
-            const data = new command();
-            bot.commands.set(data.name, data);
-        };
-    });
+    for (const entry of entries) {
+        if (entry.isFile() && entry.name.endsWith('.js')) {
+            register(path.join(COMMANDS_DIR, entry.name), 'avec succès !');
+        }
+    }
+
+    for (const folder of entries.filter((e) => e.isDirectory())) {
+        const folderPath = path.join(COMMANDS_DIR, folder.name);
+        for (const file of fs.readdirSync(folderPath).filter((f) => f.endsWith('.js'))) {
+            register(path.join(folderPath, file), `depuis \x1b[35m${folder.name}`);
+        }
+    }
 }
