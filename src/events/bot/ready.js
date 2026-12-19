@@ -26,7 +26,7 @@ module.exports = {
             + '\x1b[33m' + `• Processor: \x1b[39m${cpuModel} (${cpuCores} cœurs)\n`
             + '\x1b[33m' + `• Version: \x1b[39m${package.version}\n`
             + '\x1b[33m' + `• NodeJS Version: \x1b[39m${process.version.replace('v', '')}\n`
-            + '\x1b[33m' + `• DiscordJS Version: \x1b[39m${package.dependencies['discord.js'].toString().replace('^', "").trim()}`);
+            + '\x1b[33m' + `• DiscordJS Version: \x1b[39m${require('discord.js').version}`);
 
         bot.user.setPresence({
             activities: [{
