@@ -2,11 +2,16 @@ const {
     EmbedBuilder,
     MessageFlags
 } = require('discord.js');
+const en = require('../../structures/lang/locales/en.json');
+const fr = require('../../structures/lang/locales/fr.json');
 
 class command {
     constructor() {
         this.name = "ping",
-        this.description = "Allows you to see the bot's ping",
+        this.description = en.command.ping.description,
+        this.descriptionLocalizations = {
+            fr: fr.command.ping.description
+        },
         this.category = "⚙️ Utils",
         this.permission = [],
         this.dm = true
@@ -19,11 +24,11 @@ class command {
             embeds: [
                 new EmbedBuilder()
                     .setColor(bot.config.embed.color)
-                    .setTitle(t('command.ping.title'))
-                    .setDescription(t('command.ping.pong'))
+                    .setTitle(t('command.ping.embed.title'))
+                    .setDescription(t('command.ping.embed.pong'))
                     .addFields(
                         {
-                            name: t('command.ping.latency'),
+                            name: t('command.ping.embed.latency'),
                             value: `${bot.ws.ping}ms.`,
                             inline: false
                         },

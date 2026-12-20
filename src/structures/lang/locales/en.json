@@ -11,10 +11,14 @@
 
   "command": {
     "ping": {
-      "title": "Ping",
-      "pong": "🏓 Pong",
-      "latency": "🔧 • Latency:"
+      "description": "Allows you to see the bot's ping.",
+      "embed": {
+        "title": "Ping",
+        "pong": "🏓 Pong",
+        "latency": "🔧 • Latency:"
+      }
     },
+
     "mp": {
       "description": "Allows you to send a private message to the person of your choice, using the bot.",
       "options": {
@@ -30,6 +34,16 @@
       "embed": {
         "title": "🔑 Administrative action",
         "description": "✅ • The message has been successfully sent via private message to %s !"
+      }
+    },
+
+    "language": {
+      "description": "Allows you to configure the bot's language on your server.",
+      "options": {
+        "language": {
+          "name": "Language",
+          "description": "Please select a language ?"
+        }
       }
     }
   }
