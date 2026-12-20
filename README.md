@@ -1,5 +1,5 @@
 # Bot Version :
-- The bot is currently at version `1.0.0`.
+- The bot is currently at version `1.0.1`.
 - The bot is developed using Discord.JS version `14.28.1`.
 
 
