@@ -1,5 +1,6 @@
 const {
-    Events
+    Events,
+    MessageFlags
 } = require("discord.js");
 const permissions = require('../../structures/utils/permissions');
 
@@ -13,7 +14,7 @@ module.exports = {
             const command = bot.commands.get(interaction.command.name);
             if(!command) return;
 
-            const t = (key, vars) => bot.lang.t(interaction.guildId, key, vars);
+            const t = (key, ...args) => bot.lang.t(interaction.guildId, key, ...args);
             const deny = (content) => interaction.reply({ content, flags: MessageFlags.Ephemeral });
 
             if (!command.dm && !interaction.inGuild()) {

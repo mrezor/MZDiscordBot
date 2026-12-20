@@ -13,7 +13,7 @@ class command {
     }
 
     async execute(bot, interaction) {
-        const t = (key) => bot.lang.t(interaction.guildId, key);
+        const t = (key, ...args) => bot.lang.t(interaction.guildId, key, ...args);
 
         interaction.reply({
             embeds: [

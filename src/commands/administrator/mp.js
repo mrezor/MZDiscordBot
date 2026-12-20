@@ -34,7 +34,7 @@ class command {
     }
 
     async execute(bot, interaction) {
-        const t = (key) => bot.lang.t(interaction.guildId, key);
+        const t = (key, ...args) => bot.lang.t(interaction.guildId, key, ...args);
         const member = interaction.options.getMember(en.command.mp.options.member.name.toLowerCase());
 
         const modal = new ModalBuilder()

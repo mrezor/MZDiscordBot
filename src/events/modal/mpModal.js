@@ -10,7 +10,7 @@ module.exports = {
         if (!interaction.isModalSubmit()) return;
 
         if (interaction.customId.startsWith("mpModal-")) {
-            const t = (key) => bot.lang.t(interaction.guildId, key);
+            const t = (key, ...args) => bot.lang.t(interaction.guildId, key, ...args);
             const [, userId] = interaction.customId.split("-");
             const message = interaction.fields.getTextInputValue("messageInput");
 
@@ -25,7 +25,7 @@ module.exports = {
                         .setColor(bot.config.embed.color)
                         .setTimestamp()
                         .setTitle(t('command.mp.embed.title'))
-                        .setDescription(t('command.mp.embed.description'))
+                        .setDescription(t('command.mp.embed.description', member))
                         .setFooter({
                             text: bot.user.username,
                             iconURL: `${bot.user.avatarURL()}`

@@ -29,7 +29,7 @@
       },
       "embed": {
         "title": "🔑 Administrative action",
-        "description": "The message has been successfully sent via private message !"
+        "description": "✅ • The message has been successfully sent via private message to %s !"
       }
     }
   }

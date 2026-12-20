@@ -29,7 +29,7 @@
       },
       "embed": {
         "title": "🔑 Action d'administration",
-        "description": "Le message à bien été envoyé en MP !"
+        "description": "✅ • Le message à bien été envoyé en MP à %s !"
       }
     }
   }

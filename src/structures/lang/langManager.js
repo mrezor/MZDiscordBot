@@ -55,16 +55,34 @@ class LangManager {
     return typeof value === 'string' ? value : undefined;
   }
 
-  t(guildId, key, vars = {}) {
+  t(guildId, key, ...args) {
     const lang = this.getLang(guildId);
     let text =
       this.resolve(lang, key) ??
       this.resolve(this.defaultLang, key) ??
       key;
 
-    for (const [name, value] of Object.entries(vars)) {
-      text = text.replaceAll(`{${name}}`, value);
+    const isPlainObject = (v) =>
+      v !== null &&
+      typeof v === 'object' &&
+      Object.getPrototypeOf(v) === Object.prototype;
+
+    let named = {};
+    if (args.length && isPlainObject(args[0])) {
+      named = args.shift();
     }
+
+    for (const [name, value] of Object.entries(named)) {
+      text = text.replaceAll(`{${name}}`, () => String(value));
+    }
+
+    let i = 0;
+    text = text.replace(/%%|%s/g, (match) => {
+      if (match === '%%') return '%';
+      if (i >= args.length) return match;
+      return String(args[i++]);
+    });
+
     return text;
   }
 }
