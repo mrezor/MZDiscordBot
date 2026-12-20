@@ -14,6 +14,23 @@
       "title": "Ping",
       "pong": "🏓 Pong",
       "latency": "🔧 • Latency:"
+    },
+    "mp": {
+      "description": "Allows you to send a private message to the person of your choice, using the bot.",
+      "options": {
+        "member": {
+          "name": "Member",
+          "description": "Please select a member ?"
+        }
+      },
+      "modal": {
+        "title": "Send a message",
+        "messageInput": "What would you like to send to the member ?"
+      },
+      "embed": {
+        "title": "🔑 Administrative action",
+        "description": "The message has been successfully sent via private message !"
+      }
     }
   }
 }
